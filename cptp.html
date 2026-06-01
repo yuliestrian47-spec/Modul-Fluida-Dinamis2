@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CP & TP - Fluida Dinamis</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    
+    <style>
+        body { font-family: 'Poppins', sans-serif; background: #f0f9ff; margin: 0; padding: 20px; display: flex; flex-direction: column; min-height: 100vh; }
+        .container { max-width: 900px; margin: auto; text-align: center; }
+        
+        h1 { color: #0369a1; margin-bottom: 30px; }
+        
+        /* Gambar tabel di tengah */
+        .cp-tp-img { width: 100%; max-width: 600px; border-radius: 10px; margin: 20px 0; }
+        
+        .footer-message { font-weight: 600; color: #f97316; margin: 20px 0; font-size: 1.1rem; }
+        
+        .nav-footer { display: flex; justify-content: space-between; align-items: center; margin-top: auto; padding: 20px 0; }
+        
+        .btn { padding: 12px 25px; border-radius: 10px; text-decoration: none; font-weight: 600; border: none; cursor: pointer; display: flex; align-items: center; gap: 8px; }
+        .btn-back { background: #e2e8f0; color: #475569; }
+        .btn-done { background: #94a3b8; color: white; cursor: not-allowed; }
+        .btn-active { background: #22c55e; color: white; cursor: pointer; }
+    </style>
+</head>
+<body>
+
+    <div class="container">
+        <h1>CAPAIAN PEMBELAJARAN & TUJUAN PEMBELAJARAN</h1>
+        
+        <img src="tabel.png" alt="Tabel CP dan TP" class="cp-tp-img">
+        
+        <p class="footer-message">Bacalah Capaian Pembelajaran dan Tujuan Pembelajaran dengan seksama agar kegiatan belajar Anda mendapatkan hasil terbaik!</p>
+        
+        <div class="nav-footer">
+            <a href="menu_utama.html" class="btn btn-back"><i class="fas fa-arrow-left"></i> Kembali</a>
+            
+            <button id="btnDone" class="btn btn-done" onclick="nextPage()">
+                Selesai Dibaca <i class="fas fa-check"></i>
+            </button>
+        </div>
+    </div>
+
+    <script>
+        const btn = document.getElementById('btnDone');
+        
+        // Timer 1 menit (60.000 ms)
+        setTimeout(() => {
+            btn.classList.remove('btn-done');
+            btn.classList.add('btn-active');
+            btn.innerText = "Lanjut ke Materi";
+            btn.innerHTML += ' <i class="fas fa-arrow-right"></i>';
+        }, 60000); 
+
+        function nextPage() {
+            if(btn.classList.contains('btn-active')) {
+                window.location.href = "materi.html"; // Arahkan ke file materi selanjutnya
+            } else {
+                alert("Mohon baca CP dan TP dengan seksama. Tombol akan aktif setelah 1 menit.");
+            }
+        }
+    </script>
+</body>
+</html>

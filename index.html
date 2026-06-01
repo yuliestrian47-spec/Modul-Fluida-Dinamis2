@@ -1,0 +1,254 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cover Modul - Fluida Dinamis</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    
+    <style>
+        :root {
+            --biru-terang: #0ea5e9;
+            --biru-gelap: #0369a1;
+            --oranye: #f97316;
+            --kuning: #fbbf24;
+            --putih: #ffffff;
+            --abu-abu: #f8fafc;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Poppins', sans-serif;
+        }
+
+        body {
+            background-color: var(--abu-abu);
+            overflow: hidden; /* Mencegah scroll pada halaman cover */
+        }
+
+        /* Container Utama */
+        .cover-container {
+            height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: 
+            position: relative;
+            padding: 20px;
+        }
+
+        /* Efek Dekorasi Aliran Fluida (Background) */
+        .fluid-decor {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            top: 0;
+            left: 0;
+            z-index: 1;
+            opacity: 0.2;
+            pointer-events: none;
+        }
+
+        /* Card Utama */
+        .cover-card {
+            background: var(--putih);
+            width: 100%;
+            max-width: 1000px;
+            border-radius: 30px;
+            display: flex;
+            flex-wrap: wrap;
+            overflow: hidden;
+            box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.25);
+            z-index: 2;
+            position: relative;
+        }
+
+        /* Bagian Kiri: Visual */
+        .cover-visual {
+            flex: 1;
+            min-width: 350px;
+            background-color: var(--kuning);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+            padding: 40px;
+        }
+
+        .illustration {
+            width: 100%;
+            max-width: 300px;
+            filter: drop-shadow(10px 10px 0px var(--oranye));
+            animation: float 3s ease-in-out infinite;
+        }
+
+        @keyframes float {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-20px); }
+        }
+
+        /* Bagian Kanan: Teks */
+        .cover-content {
+            flex: 1.2;
+            padding: 60px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            min-width: 350px;
+        }
+
+        .badge {
+            background: var(--kuning);
+            color: var(--biru-gelap);
+            padding: 5px 15px;
+            border-radius: 50px;
+            font-weight: 600;
+            font-size: 0.9rem;
+            display: inline-block;
+            margin-bottom: 20px;
+            width: fit-content;
+        }
+
+        h1 {
+            font-size: 2.8rem;
+            color: var(--biru-gelap);
+            line-height: 1.2;
+            margin-bottom: 15px;
+            font-weight: 800;
+        }
+
+        h1 span {
+            color: var(--oranye);
+        }
+
+        p.subtitle {
+            font-size: 1.1rem;
+            color: #64748b;
+            margin-bottom: 40px;
+            border-left: 4px solid var(--kuning);
+            padding-left: 15px;
+        }
+
+        /* Tombol MASUK */
+        .btn-masuk {
+            background: var(--oranye);
+            color: var(--putih);
+            text-decoration: none;
+            padding: 18px 45px;
+            border-radius: 15px;
+            font-weight: 600;
+            font-size: 1.2rem;
+            display: inline-flex;
+            align-items: center;
+            gap: 15px;
+            transition: all 0.3s ease;
+            border: none;
+            cursor: pointer;
+            box-shadow: 0 10px 15px -3px rgba(249, 115, 22, 0.4);
+            width: fit-content;
+        }
+
+        .btn-masuk:hover {
+            transform: translateY(-5px) scale(1.05);
+            background: var(--biru-gelap);
+            box-shadow: 0 20px 25px -5px rgba(3, 105, 161, 0.3);
+        }
+
+        .btn-masuk i {
+            transition: transform 0.3s ease;
+        }
+
+        .btn-masuk:hover i {
+            transform: translateX(8px);
+        }
+
+        /* Ikon Pesawat Kecil di Pojok */
+        .plane-icon {
+            position: absolute;
+            top: 20px;
+            right: 20px;
+            color: var(--biru-terang);
+            font-size: 2rem;
+            opacity: 0.5;
+        }
+
+        /* Responsif untuk layar HP */
+        @media (max-width: 768px) {
+            .cover-card {
+                flex-direction: column;
+                margin: 10px;
+            }
+            .cover-content {
+                padding: 40px 30px;
+                text-align: center;
+                align-items: center;
+            }
+            h1 { font-size: 2rem; }
+            .cover-visual { padding: 20px; }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="cover-container">
+        <svg class="fluid-decor" viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg">
+            <path fill="#FFFFFF" d="M44.7,-76.4C58.3,-69.2,70.1,-58.5,78.5,-45.5C86.9,-32.5,91.9,-16.3,90.2,-0.9C88.6,14.4,80.3,28.8,70.7,41C61.1,53.2,50.2,63.1,37.5,70.4C24.8,77.7,12.4,82.4,-1.1,84.3C-14.5,86.2,-29.1,85.2,-42.2,79C-55.3,72.8,-66.9,61.4,-75.4,48.2C-83.9,35,-89.4,20,-91.3,4.1C-93.1,-11.8,-91.4,-28.5,-83.8,-42.4C-76.3,-56.3,-63,-67.3,-48.5,-74C-34,-80.7,-17,-83.1,-0.6,-82.1C15.8,-81.1,31.2,-83.6,44.7,-76.4Z" transform="translate(100 100)" />
+        </svg>
+
+        <div class="cover-card">
+            <div class="cover-visual">
+                <i class="fa-solid fa-paper-plane illustration" style="font-size: 150px; color: white;"></i>
+                <div class="plane-icon"><i class="fa-solid fa-plane-up"></i></div>
+            </div>
+
+            <div class="cover-content">
+                <div class="badge">Fisika &bull; Fase F / Kelas XI</div>
+                <h1>Modul Interaktif <br><span>Fluida Dinamis</span></h1>
+                <p class="subtitle">Eksplorasi konsep Debit (Q), Asas Kontinuitas, dan Hukum Bernoulli dalam kehidupan sehari-hari.</p>
+
+                <button class="btn-masuk" onclick="klikDanPindah('tim.html')">
+    		MASUK 
+    		<i class="fa-solid fa-circle-arrow-right"></i>
+		</button>
+ <audio id="audioAngin" src="klik.mp3"></audio>
+
+<script>
+    function klikDanPindah(url) {
+        var audio = document.getElementById("audioAngin");
+        audio.play(); // Memutar suara tombol
+
+        // Memberikan jeda 500ms agar suara sempat terdengar sebelum pindah halaman
+        setTimeout(function() {
+            window.location.href = url;
+        }, 500);
+    }
+</script>
+		
+	</div>
+        </div>
+    </div>
+   
+
+</body>
+<style>
+    body {
+        /* Mengatur gambar sebagai background */
+        background-image: url('murid.png');
+        
+        /* Mengatur gambar agar menutupi seluruh layar */
+        background-size: cover;
+        
+        /* Mengatur agar posisi gambar selalu di tengah */
+        background-position: center;
+        
+        /* Mengatur agar gambar tidak berulang */
+        background-repeat: no-repeat;
+        
+        /* Mengatur agar background tetap diam saat halaman discroll */
+        background-attachment: fixed;
+    }
+</style>
+</html>

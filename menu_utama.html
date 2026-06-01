@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Menu Utama - Fluida Dinamis</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    
+    <style>
+        body {
+            margin: 0;
+            padding: 0;
+            font-family: 'Poppins', sans-serif;
+            /* Background mencerminkan fluida: Gradasi biru cerah dengan pola */
+            background: linear-gradient(135deg, #0369a1, #f97316);
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            color: white;
+	        }
+
+        h1 { 
+            text-align: center; 
+            margin-top: 40px; 
+            font-size: 2.2rem;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.3);
+	    background: #0369a1;
+            color: Orange;
+        }
+
+        /* Container grid 2 baris 3 kolom sesuai storyboard  */
+        .menu-container {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            grid-template-rows: repeat(2, 1fr);
+            gap: 20px;
+            max-width: 800px;
+            margin: 40px auto;
+            padding: 20px;
+        }
+
+        .menu-btn {
+            background: rgba(255, 255, 255, 0.9);
+            color: #0369a1;
+            padding: 25px;
+            border-radius: 15px;
+            text-align: center;
+            text-decoration: none;
+            font-weight: bold;
+            transition: 0.3s;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.2);
+        }
+
+        .menu-btn:hover {
+            background: #fbbf24;
+            transform: translateY(-5px);
+        }
+
+        /* Navigasi Bawah  */
+        .footer-nav {
+            display: flex;
+            justify-content: space-between;
+            padding: 30px 50px;
+            margin-top: auto;
+        }
+
+        .btn-nav {
+            background: white;
+            color: #0369a1;
+            padding: 10px 20px;
+            border-radius: 25px;
+            text-decoration: none;
+            font-weight: bold;
+        }
+    </style>
+</head>
+<body>
+
+    <h1>Menu Pembelajaran Fisika<br>FLUIDA DINAMIS</h1>
+	
+    <div class="menu-container">
+        <a href="panduan.html" class="menu-btn"><i class="fa-solid fa-book"></i><br>Panduan</a>
+        <a href="cptp.html" class="menu-btn"><i class="fa-solid fa-bullseye"></i><br>CP & TP</a>
+        <a href="materi.html" class="menu-btn"><i class="fa-solid fa-atom"></i><br>Materi Interaktif</a>
+        <a href="simulasi.html" class="menu-btn"><i class="fa-solid fa-microchip"></i><br>Simulasi Virtual</a>
+        <a href="kuis.html" class="menu-btn"><i class="fa-solid fa-pen-to-square"></i><br>Kuis Evaluasi</a>
+        <a href="referensi.html" class="menu-btn"><i class="fa-solid fa-link"></i><br>Referensi</a>
+    </div>
+
+    <div class="footer-nav">
+        <a href="index.html" class="btn-nav">
+            <i class="fas fa-home"></i> Beranda
+        </a>
+        
+        <a href="selesai.html" class="btn-nav">
+            Selesai
+        </a>
+    </div>
+</body>
+<style>
+    body {
+        /* Mengatur gambar sebagai background */
+        background-image: url('murid.png');
+        
+        /* Mengatur gambar agar menutupi seluruh layar */
+        background-size: cover;
+        
+        /* Mengatur agar posisi gambar selalu di tengah */
+        background-position: center;
+        
+        /* Mengatur agar gambar tidak berulang */
+        background-repeat: no-repeat;
+        
+        /* Mengatur agar background tetap diam saat halaman discroll */
+        background-attachment: fixed;
+    }
+</style>
+</html>
